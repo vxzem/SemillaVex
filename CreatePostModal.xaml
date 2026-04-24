@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SampleAppV2.CreatePostModal"
+             Title="Create Post">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Entry x:Name="AuthorEntry" Placeholder="Author"/>
+
+            <Editor x:Name="CaptionEditor"
+            Placeholder="What's on your mind?"
+            HeightRequest="120"/>
+
+            <!-- IMAGE PREVIEW -->
+            <Image x:Name="PreviewImage"
+           HeightRequest="180"
+           Aspect="AspectFill"
+           IsVisible="False"/>
+
+            <!-- PICK IMAGE BUTTON -->
+            <Button Text="Select Image"
+            Clicked="OnPickImageClicked"/>
+
+            <HorizontalStackLayout>
+                <Label Text="Public"/>
+                <Switch x:Name="IsPublicSwitch" IsToggled="True"/>
+            </HorizontalStackLayout>
+
+            <Button Text="Post"
+            Clicked="OnPostClicked"/>
+
+            <Button Text="Cancel"
+            Clicked="OnCancelClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

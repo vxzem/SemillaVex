@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SampleAppV2.SocialFeedPage"
+             Title="Social Feed"
+             BackgroundColor="#F9FAFB">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- 🔥 TOP BAR -->
+        <Grid Padding="15,10" ColumnDefinitions="*,Auto">
+
+            <Label Text="My Feed"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="#111827"/>
+
+            <Button Text="+"
+                    WidthRequest="45"
+                    HeightRequest="45"
+                    CornerRadius="22"
+                    BackgroundColor="#6366F1"
+                    TextColor="White"
+                    FontSize="22"
+                    Clicked="OnCreatePostClicked"/>
+        </Grid>
+
+        <!-- 🔥 FEED -->
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding SocialFeeds}"
+                        Margin="10">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <!-- ✨ POST CARD -->
+                    <Frame Margin="6,10"
+                           Padding="0"
+                           CornerRadius="25"
+                           BackgroundColor="#FFFFFF"
+                           HasShadow="True">
+
+                        <!-- TAP -->
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer 
+                                Tapped="OnPostTapped"
+                                CommandParameter="{Binding .}" />
+                        </Frame.GestureRecognizers>
+
+                        <VerticalStackLayout Padding="15" Spacing="14">
+
+                            <!-- HEADER -->
+                            <Grid ColumnDefinitions="Auto,*,Auto"
+                                  ColumnSpacing="12">
+
+                                <!-- Avatar -->
+                                <Frame WidthRequest="42"
+                                       HeightRequest="42"
+                                       CornerRadius="21"
+                                       BackgroundColor="#E5E7EB"
+                                       Padding="0">
+
+                                    <Label Text="{Binding Author}"
+                                           FontSize="11"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"
+                                           TextColor="#374151"/>
+                                </Frame>
+
+                                <!-- Name + Date -->
+                                <VerticalStackLayout Grid.Column="1" Spacing="2">
+
+                                    <Label Text="{Binding Author}"
+                                           FontSize="15"
+                                           FontAttributes="Bold"
+                                           TextColor="#111827"/>
+
+                                    <Label Text="{Binding PublishedFormatted}"
+                                           FontSize="11"
+                                           TextColor="#9CA3AF"/>
+                                </VerticalStackLayout>
+
+                                <!-- Status -->
+                                <Label Grid.Column="2"
+                                       Text="●"
+                                       FontSize="12"
+                                       TextColor="#10B981"
+                                       VerticalOptions="Center"/>
+                            </Grid>
+
+                            <!-- CONTENT -->
+                            <VerticalStackLayout Spacing="10">
+
+                                <Label Text="{Binding Caption}"
+                                       TextColor="#374151"
+                                       FontSize="14"
+                                       LineBreakMode="WordWrap"/>
+
+                                <Image Source="{Binding ImagePath}"
+                                       HeightRequest="220"
+                                       Aspect="AspectFill"
+                                       IsVisible="{Binding ImagePath, Converter={StaticResource StringNotEmptyConverter}}"
+                                       Margin="0,5,0,0"/>
+                            </VerticalStackLayout>
+
+                            <!-- FOOTER -->
+                            <Grid ColumnDefinitions="*,Auto"
+                                  Padding="0,5,0,0">
+
+                                <Label Text="Comment"
+                                       FontSize="13"
+                                       TextColor="#6366F1"/>
+
+                                <Label Text="{Binding VisibilityText}"
+                                       Grid.Column="1"
+                                       FontSize="11"
+                                       TextColor="#9CA3AF"/>
+                            </Grid>
+
+                        </VerticalStackLayout>
+
+                    </Frame>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

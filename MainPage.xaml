@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SampleAppV2.MainPage"
+             Title="Select View">
+
+    <VerticalStackLayout Spacing="20" Padding="30" VerticalOptions="Center">
+
+        <Label Text="Choose View Type"
+               FontSize="22"
+               HorizontalOptions="Center" />
+
+        <Button Text="Scrollable View"
+                Clicked="OnScrollableClicked" />
+
+        <Button Text="ListView"
+                Clicked="OnListViewClicked" />
+
+        <Button Text="CollectionView"
+                Clicked="OnCollectionViewClicked" />
+
+        <Button Text="SocialFeed View" Clicked="Button_Clicked_1"/>
+    </VerticalStackLayout>
+
+</ContentPage>
